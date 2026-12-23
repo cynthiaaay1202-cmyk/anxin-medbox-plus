@@ -27,7 +27,7 @@
       go('/care-bind', '绑定', 'users', active === 'bind' ? 'is-current' : '') + '</nav>';
   }
   function frame(opts, body, s) {
-    return '<div class="page__body care-body"><header class="care-header">' +
+    return '<div class="page__body care-body' + (opts.kind === 'doctor' ? '' : ' care-body--family') + '"><header class="care-header">' +
       '<div class="care-brand"><span class="care-brand__icon">' + C.logo(24) + '</span><span>安心药匣</span></div>' +
       (opts.back ? go(opts.back, '返回', 'chevronLeft') : go('/roles', '切换端口', 'switchAccount')) +
       '</header><div class="care-hero">' +
@@ -44,12 +44,14 @@
   function card(p, s, alerts) {
     var r = D.record(s, p, D.day());
     var n = alerts.filter(function (a) { return a.person.id === p.id; }).length;
-    return '<article class="care-card care-person">' + avatar(p) +
-      '<p class="care-sub">' + p.relation + '</p><h3>' + p.name + '</h3>' +
+    var relation = p.familyName ? p.relation : p.name;
+    return '<article class="care-card care-person">' +
+      '<span class="care-avatar care-avatar--' + p.id + '" aria-hidden="true">' + e(relation.charAt(0)) + '</span>' +
+      '<p class="care-sub">' + e(p.familyName || p.relation) + '</p><h3>' + e(relation) + '</h3>' +
       '<p class="care-progress"><strong>' + count(r) + '</strong> / ' + r.doses.length + ' 顿已确认</p>' +
       '<p class="care-sub' + (n ? ' care-warn' : '') + '">' +
         (n ? n + ' 顿药仓未取' : '暂无未取提醒') + '</p>' +
-      go('/care-elder/' + p.id, '查看' + p.name + '用药', null, 'care-link--filled') +
+      go('/care-elder/' + p.id, '查看' + e(relation) + '用药', null, 'care-link--filled') +
       '</article>';
   }
   function emptySlot() {
@@ -97,7 +99,7 @@
     return '<section class="care-card care-stack"><h2>已绑定 ' + s.bindings.length + ' / 2</h2>' +
       (s.bindings.length ? s.bindings.map(function (id) {
         var p = D.person(s, id);
-        return p ? '<div class="care-listrow">' + avatar(p) + '<div><h3>' + p.name +
+        return p ? '<div class="care-listrow">' + avatar(p) + '<div><h3>' + e(p.familyName || p.name) +
           '</h3><p class="care-sub">' + p.relation + '</p></div>' +
           action('data-care-unbind', p.id, '解绑') + '</div>' : '';
       }).join('') : '<p class="care-sub">还没有绑定老人。</p>') + '</section>' +
@@ -125,7 +127,7 @@
     var date = D.day(), r = D.record(s, p, date);
     var events = D.alerts(s, date);
     var pending = r.doses.filter(function (d) { return d.status !== 'taken'; });
-    var body = '<section class="care-card care-stack"><div class="care-section"><h2>今日服药记录</h2>' +
+    var body = '<section class="care-card care-stack care-today"><div class="care-section"><h2>今日服药记录</h2>' +
       '<span class="care-chip">' + count(r) + ' / ' + r.doses.length + ' 顿已确认</span></div>' +
       (r.doses.length ? '<ul>' + r.doses.map(function (d) {
         var id = D.eventKey(date, p.id, d.id);
@@ -295,8 +297,8 @@
   });
   register('elder', '老人用药详情', function (s, params) {
     var p = s.bindings.indexOf(params[0]) !== -1 && D.person(s, params[0]);
-    return frame({ title: p ? p.name + '的用药' : '未找到绑定老人', sub: p ?
-      p.relation + ' · 今日用药与药仓状态' : '请回到家属首页选择已绑定的老人。', active: 'home', back: '/care-family' },
+    return frame({ title: p ? e(p.familyName ? p.relation : p.name) + '的用药' : '未找到绑定老人', sub: p ?
+      e(p.familyName || p.relation) + ' · 今日用药与药仓状态' : '请回到家属首页选择已绑定的老人。', active: 'home', back: '/care-family' },
     p ? details(p, s) : '', s);
   });
   register('doctor', '医生端', function (s) {

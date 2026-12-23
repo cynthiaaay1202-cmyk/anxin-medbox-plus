@@ -8,6 +8,7 @@
   var C = window.Components;
 
   var LEVELS = ['只查看', '药量少时提醒', '未记录也提醒'];
+  var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
   function levelOf() {
     var n = Number(App.state.family.level);
@@ -49,7 +50,7 @@
     return LEVELS.map(function (label, i) {
       return (
         '<button type="button" class="fam-level' + (i === level ? ' is-active' : '') +
-          '" data-level="' + i + '">' + label + '</button>'
+          '" data-level="' + i + '" aria-pressed="' + (i === level) + '">' + label + '</button>'
       );
     }).join('');
   }
@@ -85,7 +86,9 @@
 
     var labels = root.querySelectorAll('.fam-level');
     Array.prototype.forEach.call(labels, function (label) {
-      label.classList.toggle('is-active', Number(label.getAttribute('data-level')) === level);
+      var active = Number(label.getAttribute('data-level')) === level;
+      label.classList.toggle('is-active', active);
+      label.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
   }
 
@@ -143,7 +146,7 @@
         '<div class="fam-prev__main">' +
           '<span class="fam-prev__label">' + label + '</span>' +
           '<span class="fam-prev__value">' +
-            (on ? value : '你未勾选这项，家人看不到') +
+            (on ? String(value).replace(/[&<>"']/g, function (c) { return ESC[c]; }) : '你未勾选这项，家人看不到') +
           '</span>' +
         '</div>' +
       '</div>'
@@ -200,7 +203,7 @@
       var level = levelOf();
 
       return (
-        C.topbar({
+        '<div class="fam-layout">' + C.topbar({
           title: '家属协同',
           sub: '演示状态',
           right: '<span class="fam-top__ic">' + C.icon('users', '', 24) + '</span>'
@@ -245,7 +248,7 @@
           '<button type="button" class="btn btn--ghost fam-revoke" data-revoke>' +
             C.icon('shield', '', 22) + '收回授权' +
           '</button>' +
-        '</div>'
+        '</div></div>'
       );
     },
 

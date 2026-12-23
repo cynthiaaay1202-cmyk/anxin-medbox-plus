@@ -4,8 +4,8 @@
   var key = /\.github\.io$/i.test(global.location.hostname) ? 'anxin_three_care_v1' : 'anxin_care_v1';
   var grace = 30;
   var people = [
-    { id: 'wang', name: '王阿姨', relation: '妈妈', code: 'AX1001', meds: ['降压药', '钙片'] },
-    { id: 'li', name: '李叔叔', relation: '爸爸', code: 'AX1002', meds: ['降糖药', '维生素'] },
+    { id: 'wang', name: '王阿姨', familyName: '王秀兰', relation: '妈妈', code: 'AX1001', meds: ['降压药', '钙片'] },
+    { id: 'li', name: '李叔叔', familyName: '李国强', relation: '爸爸', code: 'AX1002', meds: ['降糖药', '维生素'] },
     { id: 'local', name: '本机老人', relation: '老人端联动', code: 'AX1003' }
   ];
   var reviews = {
@@ -30,7 +30,10 @@
       var saved = JSON.parse(localStorage.getItem(key));
       if (saved && saved.version === 1) return saved;
     } catch (_) {}
-    return { version: 1, bindings: ['wang', 'li'], local: null, events: {}, read: {} };
+    var fresh = { version: 1, bindings: ['wang', 'li'], local: null, events: {}, read: {} };
+    fresh.events[eventKey(day(), 'wang', 'noon')] = { status: 'present', observedMinute: 13 * 60 };
+    save(fresh, false);
+    return fresh;
   }
 
   function save(s, notify) {

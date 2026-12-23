@@ -216,6 +216,8 @@
 
           '<h2 class="profile-section">联系家属</h2>' +
           familyHtml() +
+          '<button class="care-link profile-family-link" type="button" data-go="/family">' +
+            C.icon('users', '', 20) + '家属协同</button>' +
           '<section class="card care-local">' +
             '<h2 class="h3">用药记录联动</h2>' +
             '<p class="small muted">' + (CareData.sharing(s)

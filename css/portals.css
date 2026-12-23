@@ -140,3 +140,39 @@
 .care-chart__details summary { cursor: pointer; min-height: 44px; padding: 9px 0; color: var(--primary-strong); font-size: .86rem; }
 .care-chart__details li { padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: .8125rem; }
 .care-chart__details strong { display: block; margin-top: 3px; }
+
+/* Family screens: pale blue canvas, two equal cards, and a fixed navigation row. */
+.care-body--family, .fam-layout {
+  background:
+    radial-gradient(ellipse at 95% 4%, #f8fafc 0%, transparent 61%),
+    linear-gradient(148deg, #dce8f7, #edf3fa 48%, #e0e9f5);
+}
+.care-body--family { padding: calc(18px + env(safe-area-inset-top)) 18px 22px; }
+.care-body--family .care-brand { gap: 9px; }
+.care-body--family .care-brand__icon { width: 39px; height: 39px; border-radius: 13px; }
+.care-body--family .care-hero { margin: 20px 0 18px; }
+.care-body--family .care-hero h1 { margin: 6px 0 7px; }
+.care-body--family .care-card, .care-body--family .care-inbox { border-radius: 22px; }
+.care-body--family .care-inbox { gap: 9px; }
+.care-body--family .care-inbox--warn { background: #fcf3e7; }
+.care-body--family .care-inbox > div:nth-child(2) { flex: 1 1 80px; }
+.care-body--family .care-inbox > .care-link { flex: none; }
+.care-body--family > .care-section { margin: 19px 0 9px; }
+.care-body--family .care-person .care-link { margin-top: auto; }
+.care-body--family .care-person .care-warn { font-weight: 500; }
+.care-body--family .care-today { gap: 0; }
+.care-body--family .care-today > .care-sub { margin-top: 10px; }
+.care-body--family .care-dose h3 .num { font-weight: 650; }
+.care-body--family .care-sim:not([open]) { padding-block: 12px; }
+.care-body--family .care-note { margin-top: 15px; }
+.care-body--family + .care-nav { padding-inline: 18px; }
+.profile-family-link { margin-top: 12px; width: 100%; }
+
+.fam-layout { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.fam-layout > .topbar { padding-inline: 12px 18px; gap: 2px; }
+.fam-layout .fam-body { padding: 5px 18px 24px; }
+.fam-layout .fam-card { background: var(--card-strong); border-radius: 22px; }
+.fam-layout .fam-card--main { gap: 12px; }
+.fam-layout .fam-card__ic svg, .fam-layout .fam-head__ic { width: 20px; height: 20px; }
+.fam-layout .fam-scale__tick.is-active .fam-scale__dot { background: white; }
+.fam-layout .fam-revoke { margin-top: 20px; background: var(--card-strong); }
